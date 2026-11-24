@@ -1,0 +1,11 @@
+.DS_Store
+/.build
+/Packages
+xcuserdata/
+DerivedData/
+.swiftpm
+Package.resolved
+.docc-build
+
+# Local plans and specs.
+/work/
