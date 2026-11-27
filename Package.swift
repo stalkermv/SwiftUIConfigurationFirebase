@@ -17,8 +17,8 @@ let package = Package(
         ),
     ],
     dependencies: [
-        // Not published yet. Moves to a tag or a GitHub branch once SwiftUIConfiguration is pushed.
-        .package(url: "file:///Users/stalkermv/Developer/Xcode/Pet/SwiftUIConfiguration", branch: "finish/apple-configuration-api"),
+        // Follows the 0.1 branch until SwiftUIConfiguration 0.1.0 is tagged.
+        .package(url: "https://github.com/stalkermv/SwiftUIConfiguration.git", branch: "0.1"),
     ],
     targets: [
         .target(

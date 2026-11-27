@@ -1,11 +1,8 @@
 .DS_Store
 /.build
 /Packages
+.swiftpm
 xcuserdata/
 DerivedData/
-.swiftpm
 Package.resolved
 .docc-build
-
-# Local plans and specs.
-/work/

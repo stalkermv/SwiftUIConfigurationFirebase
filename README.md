@@ -1,10 +1,12 @@
-# FirebaseRemoteConfigProvider
+# SwiftUIConfigurationFirebase
+
+[![Tests](https://github.com/stalkermv/SwiftUIConfigurationFirebase/actions/workflows/tests.yml/badge.svg)](https://github.com/stalkermv/SwiftUIConfigurationFirebase/actions/workflows/tests.yml)
 
 `FirebaseRemoteConfigProvider` is a vendor adapter that integrates [Firebase Remote Config](https://firebase.google.com/docs/remote-config) with `SwiftUIConfiguration` and `ConfigReader`.
 
 This package does not depend on Firebase. It defines the `FirebaseRemoteConfigClient` protocol and the provider built on it. You connect it to Firebase in one of two ways:
 
-- Use the Firebase SDK package, `SwiftUIConfigurationFirebaseSDK`, which ships a ready client for the `RemoteConfig` class from `firebase-ios-sdk`.
+- Use the Firebase SDK package, `SwiftUIConfigurationFirebaseSDK`, which ships a ready client for the `RemoteConfig` class from `firebase-ios-sdk`. That package is not published yet.
 - Use your own Firebase build and write a small client yourself (about 100 lines, shown below).
 
 ---
@@ -20,9 +22,9 @@ Pick one of the two routes. Both need this package and `SwiftUIConfiguration`.
 ```swift
 // swift-tools-version: 6.2
 dependencies: [
-    .package(path: "../SwiftUIConfiguration"),
-    .package(path: "../SwiftUIConfigurationFirebase"),
-    .package(path: "../SwiftUIConfigurationFirebaseSDK"),
+    .package(url: "https://github.com/stalkermv/SwiftUIConfiguration.git", from: "0.1.0"),
+    .package(url: "https://github.com/stalkermv/SwiftUIConfigurationFirebase.git", from: "0.1.0"),
+    .package(url: "https://github.com/stalkermv/SwiftUIConfigurationFirebaseSDK.git", from: "0.1.0"),
 ],
 targets: [
     .target(
@@ -43,8 +45,8 @@ Add only this package. Your app links Firebase however it already does (a binary
 ```swift
 // swift-tools-version: 6.2
 dependencies: [
-    .package(path: "../SwiftUIConfiguration"),
-    .package(path: "../SwiftUIConfigurationFirebase"),
+    .package(url: "https://github.com/stalkermv/SwiftUIConfiguration.git", from: "0.1.0"),
+    .package(url: "https://github.com/stalkermv/SwiftUIConfigurationFirebase.git", from: "0.1.0"),
 ],
 targets: [
     .target(
@@ -168,8 +170,6 @@ let provider = FirebaseRemoteConfigProvider(
 )
 ```
 
-> **Package Publication:** These packages are currently maintained as local sibling packages in the workspace. Remote package URLs and version releases are pending initial public release.
-
 ---
 
 ## Quick Start
@@ -276,3 +276,14 @@ Real-time config watching consumes the stream returned by `FirebaseRemoteConfigC
 - `.invalidValue(key:requested:)`: Value failed type conversion.
 - `.invalidJSON(key:requested:)`: Parameter data is not valid UTF-8 JSON matching the requested array type.
 - `.invalidBase64(key:)`: Parameter string failed Base64 decoding.
+
+---
+
+## Requirements
+
+- Swift 6.2 or newer (Xcode 26.2 or newer)
+- iOS 18, macOS 15, tvOS 18, watchOS 11, visionOS 2
+
+## License
+
+MIT. See [LICENSE](LICENSE).
