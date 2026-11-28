@@ -5,7 +5,7 @@
 
 import Foundation
 import Testing
-import SwiftUIConfiguration
+import Configuration
 import FirebaseRemoteConfigProvider
 
 @Suite("Public Consumer Compile Tests")

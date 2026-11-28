@@ -13,6 +13,5 @@ The provider never marks values as secret.
 
 ## Dependencies
 
-This package builds on [SwiftUIConfiguration](https://github.com/stalkermv/SwiftUIConfiguration),
-Apple's [swift-configuration](https://github.com/apple/swift-configuration) and Firebase Remote Config. Check their
-security policies too.
+This package builds on Apple's [swift-configuration](https://github.com/apple/swift-configuration)
+and Firebase Remote Config. Check their security policies too.

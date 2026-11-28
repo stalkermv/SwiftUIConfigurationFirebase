@@ -4,7 +4,7 @@
 //
 
 import Foundation
-import SwiftUIConfiguration
+import Configuration
 
 /// Errors thrown by the Firebase Remote Config provider.
 public enum FirebaseRemoteConfigProviderError: Error, Sendable, Equatable, CustomStringConvertible, LocalizedError {

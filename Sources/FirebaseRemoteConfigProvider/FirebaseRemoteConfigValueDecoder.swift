@@ -5,7 +5,7 @@
 
 import Foundation
 import CoreFoundation
-import SwiftUIConfiguration
+import Configuration
 
 enum FirebaseRemoteConfigValueDecoder {
     static func validateKey(_ key: AbsoluteConfigKey) throws -> String {
