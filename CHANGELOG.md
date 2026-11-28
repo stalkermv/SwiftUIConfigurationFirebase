@@ -15,3 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `watchValue` and `watchSnapshot` driven by real-time Remote Config updates.
 - Immutable snapshots.
 - Support for iOS 18, macOS 15, tvOS 18, watchOS 11 and visionOS 2.
+
+### Changed
+- Depends on Apple's swift-configuration (1.2.1 or newer) directly instead of SwiftUIConfiguration,
+  so the provider works with any `ConfigReader` and no longer waits for a SwiftUIConfiguration
+  release. Tests use upstream `ConfigurationTesting`.

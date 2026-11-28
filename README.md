@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/stalkermv/SwiftUIConfigurationFirebase/actions/workflows/tests.yml/badge.svg)](https://github.com/stalkermv/SwiftUIConfigurationFirebase/actions/workflows/tests.yml)
 
-`FirebaseRemoteConfigProvider` is a vendor adapter that integrates [Firebase Remote Config](https://firebase.google.com/docs/remote-config) with `SwiftUIConfiguration` and `ConfigReader`.
+`FirebaseRemoteConfigProvider` is a `ConfigProvider` for [Firebase Remote Config](https://firebase.google.com/docs/remote-config). It depends only on Apple's [swift-configuration](https://github.com/apple/swift-configuration), so it works with any `ConfigReader`. In a SwiftUI app, pair it with [SwiftUIConfiguration](https://github.com/stalkermv/SwiftUIConfiguration) to read the values in views.
 
 This package does not depend on Firebase. It defines the `FirebaseRemoteConfigClient` protocol and the provider built on it. You connect it to Firebase in one of two ways:
 
@@ -13,7 +13,7 @@ This package does not depend on Firebase. It defines the `FirebaseRemoteConfigCl
 
 ## Installation
 
-Pick one of the two routes. Both need this package and `SwiftUIConfiguration`.
+Pick one of the two routes. Add [SwiftUIConfiguration](https://github.com/stalkermv/SwiftUIConfiguration) as well if you want `@Configuration` in SwiftUI views; the provider itself does not need it.
 
 ### Route 1: Firebase SDK package
 
@@ -22,7 +22,6 @@ Pick one of the two routes. Both need this package and `SwiftUIConfiguration`.
 ```swift
 // swift-tools-version: 6.2
 dependencies: [
-    .package(url: "https://github.com/stalkermv/SwiftUIConfiguration.git", from: "0.1.0"),
     .package(url: "https://github.com/stalkermv/SwiftUIConfigurationFirebase.git", from: "0.1.0"),
     .package(url: "https://github.com/stalkermv/SwiftUIConfigurationFirebaseSDK.git", from: "0.1.0"),
 ],
@@ -30,7 +29,6 @@ targets: [
     .target(
         name: "MyApp",
         dependencies: [
-            .product(name: "SwiftUIConfiguration", package: "SwiftUIConfiguration"),
             .product(name: "FirebaseRemoteConfigProvider", package: "SwiftUIConfigurationFirebase"),
             .product(name: "FirebaseRemoteConfigSDKClient", package: "SwiftUIConfigurationFirebaseSDK"),
         ]
@@ -45,14 +43,12 @@ Add only this package. Your app links Firebase however it already does (a binary
 ```swift
 // swift-tools-version: 6.2
 dependencies: [
-    .package(url: "https://github.com/stalkermv/SwiftUIConfiguration.git", from: "0.1.0"),
     .package(url: "https://github.com/stalkermv/SwiftUIConfigurationFirebase.git", from: "0.1.0"),
 ],
 targets: [
     .target(
         name: "MyApp",
         dependencies: [
-            .product(name: "SwiftUIConfiguration", package: "SwiftUIConfiguration"),
             .product(name: "FirebaseRemoteConfigProvider", package: "SwiftUIConfigurationFirebase"),
             // plus your own Firebase target or product that exposes FirebaseRemoteConfig
         ]
@@ -183,7 +179,6 @@ import FirebaseCore
 import FirebaseRemoteConfig
 import FirebaseRemoteConfigProvider
 import FirebaseRemoteConfigSDKClient
-import SwiftUIConfiguration
 
 // 1. Initialize Firebase
 FirebaseApp.configure()
@@ -206,9 +201,26 @@ let provider = FirebaseRemoteConfigProvider(remoteConfig: remoteConfig)
 ### 2. Use with `ConfigReader`
 
 ```swift
-let reader = ConfigReader(providers: [provider])
+import Configuration
 
-let isNewCheckoutEnabled = try reader.get("feature.newCheckout.enabled", as: Bool.self)
+let reader = ConfigReader(providers: [provider])
+let isNewCheckoutEnabled = reader.bool(forKey: "feature.newCheckout.enabled", default: false)
+```
+
+### 3. Use in SwiftUI views
+
+With [SwiftUIConfiguration](https://github.com/stalkermv/SwiftUIConfiguration), wrap the reader in a `ConfigurationReaderReference` and read the values with `@Configuration`:
+
+```swift
+import SwiftUIConfiguration
+
+extension ConfigurationValues {
+    @ConfigurationEntry
+    var newCheckout: ConfigurationKey<Bool> = .init("feature.newCheckout.enabled", default: false)
+}
+
+ContentView()
+    .configurationReader(ConfigurationReaderReference(reader))
 ```
 
 ---
@@ -283,6 +295,8 @@ Real-time config watching consumes the stream returned by `FirebaseRemoteConfigC
 
 - Swift 6.2 or newer (Xcode 26.2 or newer)
 - iOS 18, macOS 15, tvOS 18, watchOS 11, visionOS 2
+- [swift-configuration](https://github.com/apple/swift-configuration) 1.2.1 or newer
+- For route 1: [firebase-ios-sdk](https://github.com/firebase/firebase-ios-sdk) 12.17.0 or newer
 
 ## License
 

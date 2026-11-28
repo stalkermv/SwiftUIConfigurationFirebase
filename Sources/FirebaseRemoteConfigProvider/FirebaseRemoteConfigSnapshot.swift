@@ -4,7 +4,7 @@
 //
 
 import Foundation
-import SwiftUIConfiguration
+import Configuration
 
 /// An immutable snapshot of configuration values captured from Firebase Remote Config.
 public struct FirebaseRemoteConfigSnapshot: Sendable, ConfigSnapshot {

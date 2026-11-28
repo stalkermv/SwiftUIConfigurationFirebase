@@ -5,8 +5,8 @@
 
 import Foundation
 import Testing
-import SwiftUIConfiguration
-import SwiftUIConfigurationTesting
+import Configuration
+import ConfigurationTesting
 @testable import FirebaseRemoteConfigProvider
 
 @Suite("Firebase Remote Config Provider Tests")
@@ -813,12 +813,12 @@ struct FirebaseRemoteConfigProviderTests {
         }
     }
 
-    @Test("Provider passes the full core ProviderCompatibilityTest suite")
+    @Test("Provider passes the upstream provider compatibility suite")
     func testProviderCompatibilitySuite() async throws {
-        #expect(ProviderCompatibilityTest.standardValues.count == 20)
+        #expect(ProviderCompatibilityValues.standard.count == 20)
 
         var entries: [String: FakeRemoteConfigEntry] = [:]
-        for (key, value) in ProviderCompatibilityTest.standardValues {
+        for (key, value) in ProviderCompatibilityValues.standard {
             let encodedKey = key.components.joined(separator: ".")
             entries[encodedKey] = try encodeStandardValue(value)
         }
@@ -826,6 +826,6 @@ struct FirebaseRemoteConfigProviderTests {
         let fakeClient = FakeFirebaseRemoteConfigClient(entries: entries)
         let provider = FirebaseRemoteConfigProvider(client: fakeClient)
 
-        try await ProviderCompatibilityTest(provider: provider).run()
+        try await ProviderCompatTest(provider: provider).runTest()
     }
 }

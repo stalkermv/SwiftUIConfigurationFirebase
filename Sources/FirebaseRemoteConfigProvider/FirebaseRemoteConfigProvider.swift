@@ -5,7 +5,7 @@
 
 import Foundation
 import os
-import SwiftUIConfiguration
+import Configuration
 
 /// A configuration provider backed by Firebase Remote Config.
 public final class FirebaseRemoteConfigProvider: @unchecked Sendable, ConfigProvider {
